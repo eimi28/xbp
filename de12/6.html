@@ -1,608 +1,224 @@
 <!DOCTYPE html>
-<html lang="jp">
-<head>
-    <title>えいみ バイブコーディング</title>
-    <link rel="stylesheet" href="./css/style.css">
-    
-</head>
-
-<body>
-
-<h2>おべんとうガチャガチャを作ってみた！</h2>
-
-<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7ee">
-  <title>おべんとうガチャガチャ</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #25352f;
-      --muted: #68766d;
-      --paper: #f6f7ee;
-      --green: #a9d789;
-      --green-dark: #4b7954;
-      --tomato: #ed6e5a;
-      --yellow: #f2c95c;
-      --line: #d7ddcb;
-      --white: #fffef9;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--ink);
-      background-color: var(--paper);
-      background-image: radial-gradient(#dce5d2 0.8px, transparent 0.8px);
-      background-size: 19px 19px;
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-    }
-
-    button { font: inherit; }
-
-    #bento-game.page {
-      width: min(1050px, 100%);
-      margin: 0 auto;
-      padding: 28px 30px 34px;
-      min-height: 100vh;
-      color: var(--ink);
-      background-color: var(--paper);
-      background-image: radial-gradient(#dce5d2 0.8px, transparent 0.8px);
-      background-size: 19px 19px;
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-    }
-
-    .topline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 22px;
-      color: var(--green-dark);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0;
-    }
-
-    .brand { display: flex; align-items: center; gap: 9px; }
-    .brand-mark { font-size: 21px; }
-    .date-label { color: var(--muted); font-weight: 600; }
-
-    main {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 310px;
-      align-items: center;
-      gap: clamp(30px, 7vw, 82px);
-    }
-
-    .game-copy { padding: 12px 0 18px; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--tomato);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    h1 {
-      max-width: 450px;
-      margin: 13px 0 10px;
-      font-size: clamp(16px, 5vw, 37px);
-      line-height: 1.2;
-      letter-spacing: 0;
-    }
-
-    h1 span { color: var(--green-dark); }
-    .intro { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
-
-    .progress-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 28px 0 15px;
-    }
-
-    .progress-label { min-width: 78px; font-size: 13px; font-weight: 800; }
-    .progress-track {
-      display: flex;
-      flex: 1;
-      gap: 6px;
-      max-width: 245px;
-    }
-
-    .progress-dot {
-      width: 100%;
-      height: 8px;
-      border-radius: 8px;
-      background: #dfe5d8;
-      transition: background 250ms ease, transform 250ms ease;
-    }
-
-    .progress-dot.filled { background: var(--green-dark); transform: scaleY(1.2); }
-
-    .result-line {
-      min-height: 28px;
-      margin: 0 0 18px;
-      color: var(--green-dark);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .draw-button {
-      display: inline-flex;
-      min-height: 58px;
-      align-items: center;
-      justify-content: center;
-      gap: 11px;
-      padding: 0 23px;
-      border: 0;
-      border-radius: 8px;
-      color: white;
-      background: var(--tomato);
-      box-shadow: 0 4px 0 #c95648;
-      cursor: pointer;
-      font-size: 17px;
-      font-weight: 800;
-      transition: transform 120ms ease, box-shadow 120ms ease, background 180ms ease;
-    }
-
-    .draw-button:hover { background: #df604f; transform: translateY(-2px); box-shadow: 0 6px 0 #c95648; }
-    .draw-button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c95648; }
-    .draw-button:focus-visible, .reset-button:focus-visible { outline: 3px solid var(--green-dark); outline-offset: 4px; }
-    .draw-button:disabled { background: var(--green-dark); box-shadow: 0 4px 0 #365c3e; cursor: default; }
-    .button-icon { font-size: 22px; }
-
-    .reset-button {
-      min-height: 44px;
-      padding: 8px 4px;
-      border: 0;
-      color: var(--muted);
-      background: transparent;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .bento-wrap { position: relative; width: 100%; max-width: 340px; margin: 0 auto; }
-    .bento-shadow {
-      position: absolute;
-      right: -9px;
-      bottom: 1px;
-      left: 9px;
-      height: 86%;
-      border-radius: 34px;
-      background: #c3d89e;
-      transform: rotate(3deg);
-    }
-
-    .bento {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(2, 1fr);
-      gap: 9px;
-      aspect-ratio: 0.86;
-      padding: 17px;
-      overflow: hidden;
-      border: 5px solid #729b5f;
-      border-radius: 32px;
-      background: #9dc87e;
-      box-shadow: 0 13px 25px #344c2a22;
-      transform: rotate(-2deg);
-    }
-
-    .compartment {
-      position: relative;
-      display: flex;
-      min-width: 0;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border: 3px solid #d5e7bd;
-      border-radius: 20px;
-      background: #fffdf4;
-      text-align: center;
-    }
-
-    .rice { grid-row: span 3; background: #fffdf5; }
-    .rice-grains {
-      position: absolute;
-      top: 13px;
-      left: 15px;
-      color: #e6deca;
-      font-size: 17px;
-      letter-spacing: 0;
-      line-height: 1.25;
-      writing-mode: vertical-rl;
-    }
-
-    .rice-icon { font-size: 69px; line-height: 1; }
-    .rice-name { margin-top: 9px; color: var(--muted); font-size: 12px; font-weight: 800; }
-    .food-icon { font-size: clamp(31px, 6vw, 43px); line-height: 1.15; animation: pop-in 380ms cubic-bezier(.2, 1.5, .45, 1) both; }
-    .food-name { max-width: 100%; padding: 0 4px; color: #4b594e; font-size: 11px; font-weight: 800; line-height: 1.3; }
-    .slot-empty { color: #bec9b6; font-size: 24px; font-weight: 500; }
-    .slot-hint { margin-top: 3px; color: #9aa895; font-size: 9px; }
-    .compartment.has-food { background: #fffef9; }
-    .compartment.rolling .food-icon { animation: wiggle 120ms linear infinite; }
-
-    .caption {
-      margin: 22px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-    }
-
-    .stamp {
-      position: absolute;
-      z-index: 1;
-      top: -13px;
-      right: -8px;
-      display: grid;
-      width: 65px;
-      aspect-ratio: 1;
-      place-items: center;
-      border: 2px solid #fff9e9;
-      border-radius: 50%;
-      color: white;
-      background: var(--tomato);
-      box-shadow: 0 3px 8px #25352f25;
-      font-size: 12px;
-      font-weight: 900;
-      line-height: 1.25;
-      text-align: center;
-      transform: rotate(9deg) scale(0);
-    }
-
-    .stamp.show { animation: stamp-in 450ms cubic-bezier(.18, 1.55, .4, 1) forwards; }
-
-    #bento-game .brand { display: flex; align-items: center; gap: 9px; }
-    #bento-game .brand-mark { display: inline; width: auto; height: auto; border-radius: 0; color: inherit; background: transparent; font-size: 21px; transform: none; }
-    #bento-game .eyebrow { color: var(--tomato); font-size: 13px; letter-spacing: 0; text-transform: none; }
-    #bento-game h1 { max-width: 450px; margin: 13px 0 10px; font: 800 clamp(16px, 5vw, 37px)/1.2 "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; letter-spacing: 0; }
-    #bento-game .intro { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
-    #bento-game header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; color: var(--green-dark); font-size: 12px; font-weight: 800; }
-    #bento-game .page { width: auto; margin: 0; padding: 0; }
-
-    .setup-block { margin-top: 21px; }
-    .setup-heading { margin: 0 0 10px; font-size: 13px; font-weight: 800; }
-    .theme-options, .category-options { display: flex; flex-wrap: wrap; gap: 7px; }
-    .theme-choice, .category-choice {
-      min-height: 38px;
-      padding: 7px 11px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      color: var(--ink);
-      background: var(--white);
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-      transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
-    }
-    .theme-choice:hover, .category-choice:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--green-dark); }
-    .theme-choice[aria-pressed="true"], .category-choice[aria-pressed="true"] { border-color: var(--green-dark); background: #eaf3e3; box-shadow: inset 0 0 0 1px var(--green-dark); }
-    .category-choice:disabled { color: #9aa895; background: #edf0e9; cursor: default; }
-    .category-choice.done { color: var(--green-dark); }
-    .theme-choice:focus-visible, .category-choice:focus-visible { outline: 3px solid var(--green-dark); outline-offset: 3px; }
-    .category-help { min-height: 18px; margin: 8px 0 0; color: var(--muted); font-size: 11px; }
-    .setup-block + .setup-block { margin-top: 17px; }
-    .score-card { margin-top: 23px; padding: 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
-    .score-card[hidden] { display: none; }
-    .score-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .rank-label { color: var(--tomato); font-size: 14px; font-weight: 900; }
-    .score-total { font-size: 21px; font-weight: 900; }
-    .score-breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; margin: 13px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; }
-    .score-breakdown li { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; }
-    .score-breakdown strong { color: var(--ink); white-space: nowrap; }
-    .rarity-guide { margin: 7px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
-    .rarity-badge { position: absolute; top: 5px; right: 6px; z-index: 1; padding: 3px 5px; border-radius: 5px; color: white; font-size: 9px; font-weight: 900; line-height: 1; }
-    .rarity-N { background: #84958b; }
-    .rarity-R { background: #4c83a5; }
-    .rarity-SR { background: #bd8c29; }
-    .rarity-SSR { background: #d65b50; }
-
-    @keyframes pop-in { from { opacity: 0; transform: scale(.45) rotate(-12deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
-    @keyframes wiggle { 0% { transform: rotate(-8deg) scale(.92); } 50% { transform: rotate(8deg) scale(1.05); } 100% { transform: rotate(-8deg) scale(.92); } }
-    @keyframes stamp-in { to { transform: rotate(9deg) scale(1); } }
-
-    @media (max-width: 700px) {
-      #bento-game.page { padding: 20px 21px 30px; }
-      #bento-game h1 { margin-top: 9px; font-size: clamp(34px, 10vw, 46px); }
-      #bento-game .intro { font-size: 14px; }
-      #bento-game header { margin-bottom: 9px; }
-      .topline { margin-bottom: 9px; }
-      main { grid-template-columns: 1fr; gap: 22px; }
-      .game-copy { padding: 8px 0 0; }
-      .progress-row { margin-top: 20px; }
-      .bento-wrap { max-width: 300px; }
-      .bento { aspect-ratio: 1.02; grid-template-rows: repeat(2, 1fr); padding: 14px; border-radius: 27px; }
-      .compartment { border-radius: 17px; }
-      .rice-icon { font-size: 57px; }
-      .caption { margin-top: 16px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>えいみ｜おべんとうガチャガチャ</title>
+    <link rel="stylesheet" href="./css/style.6.css">
 </head>
+
 <body>
-  <div class="page" id="bento-game">
-    <header class="topline">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">🍱</span><span>おべんとう研究所</span></div>
-      <div class="date-label">本日のおかず決め</div>
+
+<div class="page">
+
+    <!-- タイトル -->
+    <header class="hero">
+        <p class="subtitle">VIBE CODING / MY PROJECT</p>
+        <h1>おべんとうガチャガチャを<br>作ってみた！</h1>
+        <p class="hero-text">
+            ガチャを回して、自分だけのお弁当を完成させよう！
+        </p>
     </header>
 
-    <main>
-      <section class="game-copy" aria-labelledby="title">
-        <div class="eyebrow"><span aria-hidden="true">✳</span> きょうのお昼、運まかせ！</div>
-        <h1 id="title">おべんとう<span>ガチャガチャ🍱</span></h1>
-        <p class="intro">テーマを決めたら、4つのカテゴリーからおかずを選ぼう。<br>彩りも栄養も予算も、運しだい！</p>
 
-        <section class="setup-block" aria-labelledby="theme-heading">
-          <h2 class="setup-heading" id="theme-heading">1. お弁当のテーマ</h2>
-          <div class="theme-options" role="group" aria-label="お弁当のテーマを選ぶ">
-            <button class="theme-choice" type="button" data-theme="classic" aria-pressed="false">🍱 定番べんとう</button>
-            <button class="theme-choice" type="button" data-theme="colorful" aria-pressed="false">🌈 彩りべんとう</button>
-            <button class="theme-choice" type="button" data-theme="picnic" aria-pressed="false">🧺 遠足べんとう</button>
-            <button class="theme-choice" type="button" data-theme="washoku" aria-pressed="false">🍵 和風べんとう</button>
-            <button class="theme-choice" type="button" data-theme="western" aria-pressed="false">🍝 洋風べんとう</button>
-            <button class="theme-choice" type="button" data-theme="healthy" aria-pressed="false">🥗 ヘルシーべんとう</button>
-            <button class="theme-choice" type="button" data-theme="hearty" aria-pressed="false">🥩 がっつりべんとう</button>
-            <button class="theme-choice" type="button" data-theme="stylish" aria-pressed="false">✨ おしゃれべんとう</button>
-            <button class="theme-choice" type="button" data-theme="budget" aria-pressed="false">🪙 節約べんとう</button>
-          </div>
-        </section>
+    <!-- 制作のきっかけ -->
+    <section class="section">
+        <h2>01　制作のきっかけ</h2>
 
-        <section class="setup-block" aria-labelledby="category-heading">
-          <h2 class="setup-heading" id="category-heading">2. おかずのカテゴリー</h2>
-          <div class="category-options" role="group" aria-label="おかずのカテゴリーを選ぶ">
-            <button class="category-choice" type="button" data-category="staple" aria-pressed="false" disabled>🍙 主食</button>
-            <button class="category-choice" type="button" data-category="main" aria-pressed="false" disabled>🍗 メイン</button>
-            <button class="category-choice" type="button" data-category="side" aria-pressed="false" disabled>🥬 副菜</button>
-            <button class="category-choice" type="button" data-category="color" aria-pressed="false" disabled>🍅 彩り</button>
-          </div>
-          <p class="category-help" id="category-help">まずテーマを選んでね。</p>
-          <p class="rarity-guide">N ノーマル +0 / R レア +2 / SR スーパーレア +5 / SSR 超レア +10点</p>
-        </section>
-
-        <div class="progress-row" aria-label="ガチャの進み具合">
-          <span class="progress-label" id="progress-label">あと4品</span>
-          <div class="progress-track" id="progress-track" aria-hidden="true">
-            <span class="progress-dot"></span><span class="progress-dot"></span><span class="progress-dot"></span><span class="progress-dot"></span>
-          </div>
+        <div class="card">
+            <p>
+                <!-- ここに制作のきっかけを書く -->
+                お弁当のおかずを考えることを、もっと楽しくできないかと思ったことが
+                制作のきっかけです。
+                ランダムにおかずが決まるガチャの仕組みを取り入れることで、
+                遊びながらお弁当を完成させられるゲームを考えました。
+            </p>
         </div>
-        <p class="result-line" id="result-line" aria-live="polite">最初のおかず、いってみよう！</p>
-        <div class="actions">
-          <button class="draw-button" id="draw-button" type="button" disabled>
-            <span class="button-icon" aria-hidden="true">🎲</span><span id="button-label">テーマとカテゴリーを選んでね</span>
-          </button>
-          <button class="reset-button" id="reset-button" type="button" hidden>もう一回あそぶ</button>
+    </section>
+
+
+    <!-- プログラムの機能 -->
+    <section class="section">
+        <h2>02　プログラムの機能</h2>
+
+        <div class="card">
+            <p>
+                このプログラムは、ガチャでお弁当のおかずをランダムに選び、
+                4つのカテゴリーをそろえてお弁当を完成させるゲームです。
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature">
+                    <span>🍱</span>
+                    <h3>テーマ選択</h3>
+                    <p>お弁当のテーマを選ぶことができます。</p>
+                </div>
+
+                <div class="feature">
+                    <span>🎲</span>
+                    <h3>おかずガチャ</h3>
+                    <p>カテゴリーごとにランダムでおかずが決まります。</p>
+                </div>
+
+                <div class="feature">
+                    <span>✨</span>
+                    <h3>レア度</h3>
+                    <p>おかずごとに異なるレア度が設定されています。</p>
+                </div>
+
+                <div class="feature">
+                    <span>🏆</span>
+                    <h3>採点機能</h3>
+                    <p>完成したお弁当をさまざまな条件で採点します。</p>
+                </div>
+            </div>
         </div>
-        <section class="score-card" id="score-card" aria-live="polite" hidden>
-          <div class="score-top"><span class="rank-label" id="rank-label"></span><span class="score-total" id="score-total"></span></div>
-          <ul class="score-breakdown" id="score-breakdown"></ul>
-        </section>
-      </section>
+    </section>
 
-      <section aria-label="おべんとう箱">
-        <div class="bento-wrap">
-          <div class="bento-shadow" aria-hidden="true"></div>
-          <div class="stamp" id="stamp" aria-hidden="true">できた！<br>🍴</div>
-          <div class="bento" id="bento">
-            <div class="compartment side-slot" data-category="staple"><span class="slot-empty" aria-hidden="true">＋</span><span class="slot-hint">主食</span></div>
-            <div class="compartment side-slot" data-category="main"><span class="slot-empty" aria-hidden="true">＋</span><span class="slot-hint">メイン</span></div>
-            <div class="compartment side-slot" data-category="side"><span class="slot-empty" aria-hidden="true">＋</span><span class="slot-hint">副菜</span></div>
-            <div class="compartment side-slot" data-category="color"><span class="slot-empty" aria-hidden="true">＋</span><span class="slot-hint">彩り</span></div>
-          </div>
+
+    <!-- 遊び方 -->
+    <section class="section">
+        <h2>03　ゲームの遊び方</h2>
+
+        <div class="card">
+            <div class="step">
+                <span>STEP 1</span>
+                <p>好きなお弁当のテーマを選ぶ</p>
+            </div>
+
+            <div class="step">
+                <span>STEP 2</span>
+                <p>主食・メイン・副菜・彩りのカテゴリーを選ぶ</p>
+            </div>
+
+            <div class="step">
+                <span>STEP 3</span>
+                <p>ガチャを回しておかずを決める</p>
+            </div>
+
+            <div class="step">
+                <span>STEP 4</span>
+                <p>4品そろったらお弁当が完成！採点結果を確認する</p>
+            </div>
         </div>
-        <p class="caption" id="bento-caption">主食・メイン・副菜・彩りを詰めよう</p>
-      </section>
-    </main>
-  </div>
+    </section>
 
-  <script>
-    const categoryNames = { staple: "主食", main: "メイン", side: "副菜", color: "彩り" };
-    const themeNames = { classic: "定番べんとう", colorful: "彩りべんとう", picnic: "遠足べんとう", washoku: "和風べんとう", western: "洋風べんとう", kids: "お子さまべんとう", healthy: "ヘルシーべんとう", hearty: "がっつりべんとう", stylish: "おしゃれべんとう", budget: "節約べんとう" };
-    const rarityNames = { N: "ノーマル", R: "レア", SR: "スーパーレア", SSR: "超レア" };
-    const rarityBonuses = { N: 0, R: 2, SR: 5, SSR: 10 };
-    const dishes = [
-      { name: "おにぎり", icon: "🍙", category: "staple", rarity: "N", cost: 130, color: "white", nutrients: ["carb"], themes: ["classic", "picnic", "washoku", "kids", "budget"] },
-      { name: "わかめごはん", icon: "🍚", category: "staple", rarity: "R", cost: 150, color: "green", nutrients: ["carb"], themes: ["classic", "colorful", "washoku", "healthy", "hearty", "budget"] },
-      { name: "オムライス", icon: "🍳", category: "staple", rarity: "SR", cost: 240, color: "yellow", nutrients: ["carb", "protein"], themes: ["classic", "colorful", "western", "kids", "hearty", "stylish"] },
-      { name: "焼きおにぎり", icon: "🍘", category: "staple", rarity: "N", cost: 140, color: "brown", nutrients: ["carb"], themes: ["washoku", "picnic", "budget"] },
-      { name: "いなりずし", icon: "🦊", category: "staple", rarity: "R", cost: 180, color: "orange", nutrients: ["carb"], themes: ["washoku", "kids", "picnic", "stylish"] },
-      { name: "きのこの炊き込みごはん", icon: "🍄", category: "staple", rarity: "SR", cost: 210, color: "brown", nutrients: ["carb", "veg"], themes: ["washoku", "healthy", "hearty", "stylish"] },
-      { name: "からあげ", icon: "🍗", category: "main", rarity: "N", cost: 280, color: "brown", nutrients: ["protein"], themes: ["classic", "picnic", "kids", "hearty", "budget"] },
-      { name: "しゃけ", icon: "🐟", category: "main", rarity: "R", cost: 260, color: "orange", nutrients: ["protein"], themes: ["classic", "colorful", "washoku", "healthy", "budget", "stylish"] },
-      { name: "ハンバーグ", icon: "🍔", category: "main", rarity: "SR", cost: 300, color: "brown", nutrients: ["protein"], themes: ["classic", "western", "kids", "hearty"] },
-      { name: "えびフライ", icon: "🍤", category: "main", rarity: "SSR", cost: 320, color: "orange", nutrients: ["protein"], themes: ["classic", "picnic", "western", "hearty", "stylish"] },
-      { name: "鶏の照り焼き", icon: "🍗", category: "main", rarity: "R", cost: 250, color: "brown", nutrients: ["protein"], themes: ["washoku", "classic", "hearty", "budget", "stylish"] },
-      { name: "さばのみそ煮", icon: "🐟", category: "main", rarity: "SR", cost: 270, color: "brown", nutrients: ["protein"], themes: ["washoku", "healthy", "hearty", "stylish"] },
-      { name: "チーズ入りミートボール", icon: "🧆", category: "main", rarity: "SR", cost: 290, color: "red", nutrients: ["protein"], themes: ["western", "kids", "hearty", "stylish"] },
-      { name: "たまごやき", icon: "🍳", category: "side", rarity: "N", cost: 130, color: "yellow", nutrients: ["protein"], themes: ["classic", "picnic", "washoku", "kids", "budget"] },
-      { name: "ブロッコリー", icon: "🥦", category: "side", rarity: "N", cost: 90, color: "green", nutrients: ["veg"], themes: ["colorful", "picnic", "healthy", "kids", "budget", "stylish"] },
-      { name: "ポテトサラダ", icon: "🥗", category: "side", rarity: "R", cost: 120, color: "yellow", nutrients: ["veg"], themes: ["classic", "western", "kids", "hearty"] },
-      { name: "ほうれんそうのごまあえ", icon: "🥬", category: "side", rarity: "SR", cost: 100, color: "green", nutrients: ["veg"], themes: ["classic", "colorful", "washoku", "healthy", "budget", "stylish"] },
-      { name: "きんぴらごぼう", icon: "🥕", category: "side", rarity: "R", cost: 100, color: "orange", nutrients: ["veg"], themes: ["washoku", "healthy", "budget"] },
-      { name: "だし巻きたまご", icon: "🍥", category: "side", rarity: "SR", cost: 150, color: "yellow", nutrients: ["protein"], themes: ["washoku", "classic", "hearty", "stylish"] },
-      { name: "かぼちゃサラダ", icon: "🎃", category: "side", rarity: "R", cost: 120, color: "orange", nutrients: ["veg"], themes: ["western", "healthy", "kids", "stylish"] },
-      { name: "プチトマト", icon: "🍅", category: "color", rarity: "N", cost: 60, color: "red", nutrients: ["veg"], themes: ["colorful", "picnic", "kids", "budget"] },
-      { name: "にんじんグラッセ", icon: "🥕", category: "color", rarity: "R", cost: 80, color: "orange", nutrients: ["veg"], themes: ["classic", "colorful", "western", "stylish", "budget"] },
-      { name: "えだまめ", icon: "🫛", category: "color", rarity: "SR", cost: 90, color: "green", nutrients: ["veg"], themes: ["colorful", "picnic", "healthy", "stylish", "budget"] },
-      { name: "花形ハム", icon: "🌸", category: "color", rarity: "SSR", cost: 220, color: "pink", nutrients: ["protein"], themes: ["picnic", "colorful", "kids", "stylish", "hearty"] },
-      { name: "うめぼし", icon: "🫒", category: "color", rarity: "N", cost: 40, color: "red", nutrients: ["veg"], themes: ["washoku", "healthy", "budget"] },
-      { name: "コーンバター", icon: "🌽", category: "color", rarity: "R", cost: 100, color: "yellow", nutrients: ["veg"], themes: ["western", "kids", "stylish", "hearty", "budget"] },
-      { name: "星形チーズ", icon: "⭐", category: "color", rarity: "SSR", cost: 180, color: "yellow", nutrients: ["protein"], themes: ["western", "kids", "picnic", "stylish", "hearty"] }
-    ];
-    const slots = [...document.querySelectorAll(".side-slot")];
-    const dots = [...document.querySelectorAll(".progress-dot")];
-    const themeButtons = [...document.querySelectorAll(".theme-choice")];
-    const categoryButtons = [...document.querySelectorAll(".category-choice")];
-    const button = document.querySelector("#draw-button");
-    const buttonLabel = document.querySelector("#button-label");
-    const resetButton = document.querySelector("#reset-button");
-    const progressLabel = document.querySelector("#progress-label");
-    const resultLine = document.querySelector("#result-line");
-    const categoryHelp = document.querySelector("#category-help");
-    const stamp = document.querySelector("#stamp");
-    const scoreCard = document.querySelector("#score-card");
-    const rankLabel = document.querySelector("#rank-label");
-    const scoreTotal = document.querySelector("#score-total");
-    const scoreBreakdown = document.querySelector("#score-breakdown");
-    let drawCount = 0;
-    let drawing = false;
-    let selectedTheme = null;
-    let selectedCategory = null;
-    const picks = [];
 
-    function evaluateBento() {
-      const uniqueColors = new Set(picks.map((dish) => dish.color)).size;
-      const colorScore = uniqueColors >= 2 ? 25 : 20;
-      const nutrients = new Set(picks.flatMap((dish) => dish.nutrients));
-      const nutritionScore = nutrients.size >= 2 ? 25 : 20;
-      const totalCost = picks.reduce((total, dish) => total + dish.cost, 0);
-      const budgetScore = totalCost <= 900 ? 25 : 20;
-      const themeMatches = picks.filter((dish) => dish.themes.includes(selectedTheme)).length;
-      const themeScore = themeMatches >= 1 ? 25 : 20;
-      const baseScore = colorScore + nutritionScore + budgetScore + themeScore;
-      const rarityBonus = picks.reduce((total, dish) => total + rarityBonuses[dish.rarity], 0);
-      const total = baseScore + rarityBonus;
-      const rank = total >= 115 ? "お弁当マスター" : total >= 100 ? "お弁当上級者" : total >= 85 ? "お弁当見習い" : "お弁当ビギナー";
-      return {
-        total,
-        rank,
-        breakdown: [
-          ["彩り", colorScore],
-          ["栄養バランス", nutritionScore],
-          [`予算（${totalCost}円）`, budgetScore],
-          ["テーマ相性", themeScore],
-          ["レア度ボーナス", rarityBonus]
-        ]
-      };
-    }
+    <!-- 実際のゲーム -->
+    <section class="section">
+        <h2>04　実際に遊んでみよう！</h2>
 
-    function updateCategoryControls() {
-      categoryButtons.forEach((categoryButton) => {
-        const category = categoryButton.dataset.category;
-        const isDone = picks.some((dish) => dish.category === category);
-        categoryButton.disabled = !selectedTheme || isDone || drawing;
-        categoryButton.classList.toggle("done", isDone);
-        categoryButton.setAttribute("aria-pressed", String(category === selectedCategory));
-      });
-      button.disabled = !selectedTheme || !selectedCategory || drawing || drawCount === slots.length;
-    }
+        <div class="game-area">
+            <p class="game-label">LET'S PLAY!</p>
 
-    function drawDish() {
-      if (drawing || !selectedTheme || !selectedCategory || drawCount >= slots.length) return;
-      drawing = true;
-      updateCategoryControls();
-      const slot = document.querySelector(`.side-slot[data-category="${selectedCategory}"]`);
-      const categoryDishes = dishes.filter((dish) => dish.category === selectedCategory);
-      slot.classList.add("rolling");
-      resultLine.textContent = "なにが出るかな……？";
+            <!-- ゲーム本体をここに配置 -->
+            <div class="game-placeholder">
+                <p>🍱</p>
+                <h3>おべんとうガチャガチャ</h3>
+                <p>
+                    ここにゲーム本体のHTMLを配置します。
+                </p>
+            </div>
+        </div>
+    </section>
 
-      let ticks = 0;
-      const roulette = window.setInterval(() => {
-        const preview = categoryDishes[Math.floor(Math.random() * categoryDishes.length)];
-        slot.innerHTML = `<span class="rarity-badge rarity-${preview.rarity}" aria-label="${rarityNames[preview.rarity]}">${preview.rarity}</span><span class="food-icon" aria-hidden="true">${preview.icon}</span><span class="food-name">${preview.name}</span>`;
-        ticks += 1;
-        if (ticks >= 9) {
-          window.clearInterval(roulette);
-          const dish = categoryDishes[Math.floor(Math.random() * categoryDishes.length)];
-          picks.push(dish);
-          slot.classList.remove("rolling");
-          slot.classList.add("has-food");
-          slot.innerHTML = `<span class="rarity-badge rarity-${dish.rarity}" aria-label="${rarityNames[dish.rarity]}">${dish.rarity}</span><span class="food-icon" aria-hidden="true">${dish.icon}</span><span class="food-name">${dish.name}</span>`;
-          drawCount += 1;
-          dots[drawCount - 1].classList.add("filled");
-          const remaining = slots.length - drawCount;
-          progressLabel.textContent = remaining ? `あと${remaining}品` : "できあがり！";
-          drawing = false;
-          selectedCategory = null;
-          themeButtons.forEach((themeButton) => { themeButton.disabled = drawCount > 0; });
-          categoryHelp.textContent = remaining ? `「${dish.name}」を詰めたよ。次のカテゴリーを選んでね。` : "お弁当が完成！採点結果はこちら。";
 
-          if (remaining) {
-            resultLine.textContent = `「${dish.name}」が出たよ！`;
-            buttonLabel.textContent = "カテゴリーを選んでね";
-            updateCategoryControls();
-          } else {
-            const result = evaluateBento();
-            resultLine.textContent = `${result.total}点！ ${result.rank}！`;
-            rankLabel.textContent = result.rank;
-            scoreTotal.textContent = `${result.total} / 140点`;
-            scoreBreakdown.innerHTML = result.breakdown.map(([label, points]) => `<li><span>${label}</span><strong>${points}点</strong></li>`).join("");
-            scoreCard.hidden = false;
-            buttonLabel.textContent = "完成！";
-            resetButton.hidden = false;
-            stamp.classList.add("show");
-            updateCategoryControls();
-          }
-        }
-      }, 75);
-    }
+    <!-- 工夫したところ -->
+    <section class="section">
+        <h2>05　工夫したところ</h2>
 
-    function resetGame() {
-      drawCount = 0;
-      drawing = false;
-      selectedTheme = null;
-      selectedCategory = null;
-      picks.length = 0;
-      slots.forEach((slot) => {
-        slot.classList.remove("has-food", "rolling");
-        slot.innerHTML = `<span class="slot-empty" aria-hidden="true">＋</span><span class="slot-hint">${categoryNames[slot.dataset.category]}</span>`;
-      });
-      dots.forEach((dot) => dot.classList.remove("filled"));
-      themeButtons.forEach((themeButton) => {
-        themeButton.disabled = false;
-        themeButton.setAttribute("aria-pressed", "false");
-      });
-      categoryHelp.textContent = "まずテーマを選んでね。";
-      buttonLabel.textContent = "テーマとカテゴリーを選んでね";
-      progressLabel.textContent = "あと4品";
-      resultLine.textContent = "最初のおかず、いってみよう！";
-      resetButton.hidden = true;
-      scoreCard.hidden = true;
-      stamp.classList.remove("show");
-      updateCategoryControls();
-    }
+        <div class="card">
+            <p>
+                <!-- ここに工夫したところを書く -->
+                ガチャを回す楽しさを感じられるように、ランダムにおかずが
+                決まる仕組みを取り入れました。
+                また、レア度や採点機能を加えることで、
+                何度も遊びたくなるように工夫しました。
+            </p>
+        </div>
+    </section>
 
-    themeButtons.forEach((themeButton) => {
-      themeButton.addEventListener("click", () => {
-        if (drawCount > 0) return;
-        selectedTheme = themeButton.dataset.theme;
-        themeButtons.forEach((choice) => choice.setAttribute("aria-pressed", String(choice === themeButton)));
-        categoryHelp.textContent = `${themeNames[selectedTheme]}にするね。カテゴリーを選ぼう。`;
-        resultLine.textContent = `「${themeNames[selectedTheme]}」のお弁当を作ろう！`;
-        updateCategoryControls();
-      });
-    });
 
-    categoryButtons.forEach((categoryButton) => {
-      categoryButton.addEventListener("click", () => {
-        if (categoryButton.disabled) return;
-        selectedCategory = categoryButton.dataset.category;
-        buttonLabel.textContent = `${categoryNames[selectedCategory]}をガチャ！`;
-        categoryHelp.textContent = `${categoryNames[selectedCategory]}を選択中。ガチャを回そう！`;
-        updateCategoryControls();
-      });
-    });
+    <!-- AIへの指示 -->
+    <section class="section">
+        <h2>06　AIに出した指示</h2>
 
-    button.addEventListener("click", drawDish);
-    resetButton.addEventListener("click", resetGame);
-  </script>
+        <div class="card">
+            <p>
+                制作ではAIを活用し、アイデア出しやプログラムの作成、
+                機能の追加などを行いました。
+            </p>
+
+            <div class="prompt-box">
+                <p class="prompt-label">PROMPT 01</p>
+                <p>
+                    「ガチャでランダムにおかずを引いて、
+                    お弁当を完成させるゲームを作りたい。
+                    初心者でも作れる仕組みを考えて。」
+                </p>
+            </div>
+
+            <div class="prompt-box">
+                <p class="prompt-label">PROMPT 02</p>
+                <p>
+                    <!-- 実際にAIに出した指示に変更 -->
+                    「お弁当のおかずの種類を増やして、
+                    カテゴリーごとに分けて登録したい。」
+                </p>
+            </div>
+
+            <p class="note">
+                ※実際に使用した指示文に合わせて書き換えてください。
+            </p>
+        </div>
+    </section>
+
+
+    <!-- 実行動画 -->
+    <section class="section">
+        <h2>07　実行動画</h2>
+
+        <div class="card">
+            <p>
+                実際にゲームを操作している様子を動画にしました。
+            </p>
+
+            <div class="video-container">
+                <!-- YOUR_VIDEO_IDをYouTubeの動画IDに変更 -->
+                <iframe
+                    src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+                    title="おべんとうガチャガチャの操作動画"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 改善点 -->
+    <section class="section">
+        <h2>08　改善点・今後の課題</h2>
+
+        <div class="card">
+            <p>
+                <!-- ここに改善点を書く -->
+                今後はおかずの種類をさらに増やし、
+                より多くの組み合わせを楽しめるようにしたいです。
+                また、ゲームのデザインや操作性も改善し、
+                より使いやすいプログラムにしていきたいです。
+            </p>
+        </div>
+    </section>
+
+
+    <footer>
+        <p>MY VIBE CODING PROJECT</p>
+        <p>おべんとうガチャガチャ 🍱</p>
+    </footer>
+
+</div>
+
 </body>
-</html><!doctype html>
+</html>
 
-    
 </body>

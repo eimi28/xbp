@@ -10,8 +10,8 @@
 body {
     margin: 0;
     padding: 40px 20px;
-    background: linear-gradient(135deg, #edf7ff, #f1efff);
-    color: #485671;
+    background: linear-gradient(135deg, #f0faf5, #e8f5ef);
+    color: #526b5e;
     font-family: "Helvetica Neue", "Yu Gothic", sans-serif;
     line-height: 1.9;
 }
@@ -31,12 +31,12 @@ body {
     margin-bottom: 55px;
     border-radius: 22px;
     text-align: center;
-    background: linear-gradient(120deg, #cceafa, #ded6fa);
-    box-shadow: 0 8px 22px rgba(120, 145, 190, 0.12);
+    background: linear-gradient(120deg, #d5eee2, #eaf7f0);
+    box-shadow: 0 8px 22px rgba(100, 150, 120, 0.12);
 }
 
 .subtitle {
-    color: #687da8;
+    color: #739985;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 3px;
@@ -44,14 +44,14 @@ body {
 
 .hero h1 {
     margin: 15px 0;
-    color: #3e5275;
+    color: #466d59;
     font-size: 34px;
     line-height: 1.5;
 }
 
 .hero-text {
     margin: 0;
-    color: #657594;
+    color: #718b7b;
     font-size: 15px;
 }
 
@@ -67,11 +67,11 @@ body {
 .section h2 {
     margin: 0 0 18px;
     padding: 0 0 12px;
-    color: #7376ad;
+    color: #6b9b80;
     text-align: center;
     font-size: 22px;
     letter-spacing: 1px;
-    border-bottom: 2px solid #d9d5f5;
+    border-bottom: 2px solid #cce5d6;
 }
 
 
@@ -81,10 +81,10 @@ body {
 
 .card {
     padding: 25px 35px;
-    border: 1px solid #dfe6f5;
+    border: 1px solid #dcece2;
     border-radius: 17px;
     background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 5px 18px rgba(120, 140, 180, 0.08);
+    box-shadow: 0 5px 18px rgba(100, 150, 120, 0.08);
     text-align: center;
 }
 
@@ -110,9 +110,9 @@ body {
 
 .feature {
     padding: 20px;
-    border: 1px solid #e3e7f5;
+    border: 1px solid #dcece2;
     border-radius: 13px;
-    background: #f6f7ff;
+    background: #f3faf6;
 }
 
 .feature span {
@@ -121,7 +121,7 @@ body {
 
 .feature h3 {
     margin: 8px 0;
-    color: #7074aa;
+    color: #67977c;
     font-size: 17px;
 }
 
@@ -143,13 +143,13 @@ body {
     margin: 12px auto;
     padding: 12px 18px;
     border-radius: 10px;
-    background: #f2f5ff;
+    background: #eff8f2;
     text-align: left;
 }
 
 .step span {
     flex-shrink: 0;
-    color: #777bb4;
+    color: #6c9b80;
     font-size: 13px;
     font-weight: bold;
 }
@@ -162,6 +162,7 @@ body {
 
 /* =========================
    ゲームエリア
+   ※ゲーム本体の色はそのまま
 ========================= */
 
 .game-area {
@@ -207,15 +208,15 @@ body {
 .prompt-box {
     margin: 20px 0;
     padding: 18px 22px;
-    border-left: 4px solid #aaa8df;
+    border-left: 4px solid #9bcbb0;
     border-radius: 8px;
-    background: #f5f4ff;
+    background: #f1f8f3;
     text-align: left;
 }
 
 .prompt-label {
     margin: 0;
-    color: #7776ad;
+    color: #6c987e;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 1px;
@@ -226,7 +227,7 @@ body {
 }
 
 .note {
-    color: #9299aa;
+    color: #929f96;
     font-size: 12px;
 }
 
@@ -243,7 +244,7 @@ body {
     aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 13px;
-    background: #e9edfa;
+    background: #eaf5ee;
 }
 
 .video-container iframe {
@@ -259,7 +260,7 @@ body {
 
 footer {
     padding: 30px;
-    color: #7b83a4;
+    color: #789486;
     text-align: center;
     font-size: 12px;
     letter-spacing: 2px;
